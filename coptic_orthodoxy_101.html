@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coptic Orthodoxy 101 — A Complete Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #A0601A;
+    --gold-light: #D4AA70;
+    --gold-pale: #F5E8CC;
+    --bg: #FFFDF8;
+    --bg-card: #FFFBF4;
+    --text: #1A0A00;
+    --text-muted: #6B4A2A;
+    --red-dark: #5C1A00;
+    --border: #D4AA70;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'EB Garamond', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,253,248,0.96);
+    backdrop-filter: blur(6px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0.6rem 2rem;
+    display: flex; flex-wrap: wrap; gap: 6px 12px;
+    align-items: center;
+  }
+  nav a {
+    font-family: 'Cinzel', serif;
+    font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    color: var(--gold); padding: 4px 10px;
+    border-radius: 20px; border: 0.5px solid transparent;
+    transition: border-color .15s, background .15s;
+  }
+  nav a:hover { border-color: var(--gold-light); background: var(--gold-pale); }
+  .nav-brand {
+    font-family: 'Cinzel', serif; font-size: 13px; font-weight: 700;
+    color: var(--red-dark); margin-right: auto; letter-spacing: 0.05em;
+    flex-basis: 100%; order: -1;
+  }
+  @media(min-width:600px){ .nav-brand { flex-basis: auto; } }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 900px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center; padding: 4rem 1rem 3rem;
+    background: linear-gradient(180deg, #FDF5E0 0%, var(--bg) 100%);
+  }
+  .cross-row { font-size: 2rem; letter-spacing: 0.6rem; color: var(--gold); margin-bottom: 1rem; }
+  h1 {
+    font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700; color: var(--red-dark); line-height: 1.1; margin-bottom: 0.6rem;
+  }
+  .hero-sub { font-style: italic; font-size: 1.15rem; color: var(--text-muted); max-width: 560px; margin: 0 auto 2rem; }
+
+  /* ── SECTION ── */
+  section { margin-bottom: 3.5rem; scroll-margin-top: 70px; }
+  h2 {
+    font-family: 'Cinzel', serif; font-size: 1.35rem; font-weight: 600;
+    color: var(--red-dark); letter-spacing: 0.05em; margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2::after { content: ''; flex: 1; height: 0.5px; background: var(--border); opacity: 0.6; }
+  h3 { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 600; color: var(--gold); margin: 1.2rem 0 0.5rem; letter-spacing: 0.04em; }
+  .divider { text-align: center; color: var(--gold); font-size: 1rem; letter-spacing: 0.7rem; margin: 2rem 0; }
+  p { font-size: 15.5px; line-height: 1.78; margin-bottom: 0.8rem; }
+
+  /* ── CARDS ── */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
+  .card {
+    background: var(--bg-card); border: 0.5px solid var(--border); border-radius: 12px;
+    padding: 1.1rem 1rem; transition: border-color .18s, transform .14s;
+  }
+  .card:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .card-icon {
+    width: 36px; height: 36px; border-radius: 8px; background: var(--gold-pale);
+    color: var(--gold); display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 10px;
+  }
+  .card-title { font-family: 'Cinzel', serif; font-size: 12.5px; font-weight: 600; color: var(--red-dark); margin-bottom: 4px; letter-spacing: 0.04em; }
+  .card-text { font-size: 13.5px; line-height: 1.55; color: var(--text-muted); }
+
+  /* ── FACT BOX ── */
+  .fact-box {
+    background: var(--gold-pale); border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin: 1rem 0;
+  }
+  .fact-label { font-family: 'Cinzel', serif; font-size: 10.5px; letter-spacing: 0.12em; color: var(--gold); text-transform: uppercase; margin-bottom: 4px; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 2.2rem; margin-top: 1.2rem; }
+  .tl-line { position: absolute; left: 8px; top: 6px; bottom: 6px; border-left: 1.5px dashed var(--border); }
+  .tl-item { position: relative; margin-bottom: 1.4rem; }
+  .tl-dot { position: absolute; left: -1.85rem; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); border: 2px solid var(--bg); }
+  .tl-year { font-family: 'Cinzel', serif; font-size: 11.5px; letter-spacing: 0.06em; color: var(--gold); font-weight: 600; margin-bottom: 2px; }
+  .tl-text { font-size: 14.5px; line-height: 1.6; }
+
+  /* ── SACRAMENTS ── */
+  .sacrament-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+  .sacrament-card { text-align: center; padding: 1rem 0.5rem; border: 0.5px solid var(--border); border-radius: 12px; background: var(--bg-card); }
+  .sac-num { font-family: 'Cinzel', serif; font-size: 22px; font-weight: 700; color: var(--gold); line-height: 1; }
+  .sac-name { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.05em; color: var(--red-dark); margin-top: 4px; line-height: 1.3; }
+
+  /* ── BADGES ── */
+  .badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 0.8rem; }
+  .badge {
+    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.06em;
+    padding: 4px 12px; border-radius: 20px; border: 0.5px solid var(--gold-light);
+    background: var(--gold-pale); color: var(--red-dark);
+  }
+
+  /* ── QUOTE ── */
+  .quote { border-left: 3px solid var(--gold); padding: 0.8rem 1.2rem; margin: 1.2rem 0; font-style: italic; font-size: 1.05rem; line-height: 1.7; color: var(--text-muted); }
+  .quote-attr { font-style: normal; font-size: 12.5px; color: var(--gold); font-family: 'Cinzel', serif; letter-spacing: 0.04em; margin-top: 5px; }
+
+  /* ── MONASTERY CARDS ── */
+  .monastery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .monastery-card {
+    background: var(--bg-card); border: 0.5px solid var(--border); border-radius: 12px;
+    padding: 1.2rem 1.1rem; border-top: 3px solid var(--gold);
+  }
+  .mon-name { font-family: 'Cinzel', serif; font-size: 13.5px; font-weight: 600; color: var(--red-dark); margin-bottom: 6px; line-height: 1.35; }
+  .mon-detail { font-size: 13.5px; line-height: 1.6; color: var(--text-muted); display: flex; gap: 6px; align-items: flex-start; margin-bottom: 3px; }
+  .mon-detail-icon { flex-shrink: 0; color: var(--gold); width: 16px; }
+  .mon-tag { display: inline-block; font-family: 'Cinzel', serif; font-size: 10px; padding: 2px 8px; border-radius: 10px; background: var(--gold-pale); color: var(--gold); border: 0.5px solid var(--gold-light); margin-bottom: 8px; letter-spacing: 0.06em; }
+  .mon-link { display: inline-block; font-family: 'Cinzel', serif; font-size: 10.5px; letter-spacing: 0.06em; color: var(--gold); text-decoration: none; border-bottom: 0.5px solid var(--gold-light); margin-top: 6px; }
+  .mon-link:hover { color: var(--red-dark); }
+
+  /* ── DIOCESE SECTION ── */
+  .diocese-header {
+    background: var(--gold-pale); border: 0.5px solid var(--border); border-radius: 10px;
+    padding: 0.9rem 1.1rem; margin-bottom: 1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .diocese-header h3 { margin: 0; font-size: 0.95rem; color: var(--red-dark); }
+  .diocese-header .diocese-meta { font-size: 12px; color: var(--text-muted); font-family: 'EB Garamond', serif; font-style: italic; }
+  .diocese-toggle { font-size: 1.2rem; color: var(--gold); transition: transform .2s; }
+  .diocese-toggle.open { transform: rotate(180deg); }
+  .diocese-body { display: none; }
+  .diocese-body.open { display: block; }
+
+  /* ── CHURCH TABLE ── */
+  .church-list { list-style: none; padding: 0; margin: 0 0 1rem; }
+  .church-item {
+    border: 0.5px solid var(--border); border-radius: 8px; padding: 0.75rem 1rem;
+    margin-bottom: 6px; background: white;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 4px 12px; align-items: start;
+  }
+  .church-name { font-family: 'Cinzel', serif; font-size: 12.5px; font-weight: 600; color: var(--red-dark); grid-column: 1; }
+  .church-city { font-size: 13px; color: var(--text-muted); grid-column: 1; }
+  .church-addr { font-size: 12.5px; color: var(--text-muted); grid-column: 1; font-style: italic; }
+
+  /* ── STATE FILTER ── */
+  .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.2rem; }
+  .filter-btn {
+    font-family: 'Cinzel', serif; font-size: 10.5px; letter-spacing: 0.07em;
+    padding: 5px 12px; border-radius: 20px; border: 0.5px solid var(--gold-light);
+    background: white; color: var(--text-muted); cursor: pointer; transition: all .15s;
+  }
+  .filter-btn:hover, .filter-btn.active { background: var(--gold); color: white; border-color: var(--gold); }
+
+  /* ── CANADA PROVINCES ── */
+  .province-section { margin-bottom: 1.5rem; }
+  .province-label { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); border-bottom: 0.5px solid var(--border); padding-bottom: 4px; margin-bottom: 8px; }
+
+  /* ── FOOTER ── */
+  footer { text-align: center; font-style: italic; font-size: 13.5px; color: var(--text-muted); border-top: 0.5px solid var(--border); padding: 2rem 1rem; margin-top: 4rem; }
+
+  @media(max-width:600px){
+    .monastery-grid { grid-template-columns: 1fr; }
+    .church-item { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">☩ Coptic Orthodoxy 101</span>
+  <a href="#origins">Origins</a>
+  <a href="#theology">Theology</a>
+  <a href="#sacraments">Sacraments</a>
+  <a href="#practice">Practice</a>
+  <a href="#monasteries-usa">USA Monasteries</a>
+  <a href="#monasteries-canada">Canada Monasteries</a>
+  <a href="#churches-usa">Churches USA</a>
+  <a href="#churches-canada">Churches Canada</a>
+  <a href="#today">Today</a>
+</nav>
+
+<div class="page">
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="cross-row">☩ ☩ ☩</div>
+  <h1>Coptic Orthodoxy 101</h1>
+  <p class="hero-sub">One of the world's oldest Christian traditions, rooted in the land of the pharaohs and the flight of the Holy Family — now thriving across North America</p>
+</div>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- ══ ORIGINS ══ -->
+<section id="origins">
+  <h2>🗺 Origins &amp; History</h2>
+  <p>The Coptic Orthodox Church traces its founding to <strong>St. Mark the Evangelist</strong>, who brought Christianity to Alexandria, Egypt around 42 AD — making it one of the oldest Christian churches in the world, predating the Council of Nicaea by nearly three centuries.</p>
+
+  <div class="fact-box">
+    <div class="fact-label">Did you know?</div>
+    The word "Copt" derives from the Greek <em>Aigyptos</em> (Egypt) — so "Coptic" simply means "Egyptian." Copts are the direct descendants of the ancient Egyptians, and their language, Coptic, is the final stage of the ancient Egyptian language written in a modified Greek alphabet.
+  </div>
+
+  <div class="timeline">
+    <div class="tl-line"></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">~42 AD</div><div class="tl-text">St. Mark the Apostle founds the Church of Alexandria, becoming its first Pope. Egypt becomes one of the first countries to embrace Christianity.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2nd–3rd Century</div><div class="tl-text">The Catechetical School of Alexandria flourishes, producing theologians like Clement and Origen — the intellectual heart of early Christianity.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">451 AD</div><div class="tl-text">The Council of Chalcedon divides Eastern and Western Christianity. The Coptic Church rejects its Christological definition, leading to separation from Byzantine Christianity.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">641 AD</div><div class="tl-text">Arab Muslim conquest of Egypt. Copts continue as a minority, enduring centuries of both persecution and relative tolerance.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">4th Century</div><div class="tl-text">St. Anthony the Great and St. Pachomius give birth to Christian monasticism in the Egyptian desert — the gift Egypt gave to world Christianity.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1964</div><div class="tl-text">The Coptic Orthodox Church arrives in North America, first registering in Ontario, Canada, and soon spreading to the United States.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1971–2012</div><div class="tl-text">Pope Shenouda III leads a major revival of Coptic identity, spirituality, and global diaspora growth — expanding the church to six continents.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2012–Present</div><div class="tl-text">Pope Tawadros II (118th successor of St. Mark) leads the Church today. Over 250 churches and 5 monasteries serve Copts across the United States alone.</div></div>
+  </div>
+</section>
+
+<div class="divider">☩ ✦ ☩</div>
+
+<!-- ══ THEOLOGY ══ -->
+<section id="theology">
+  <h2>📖 Core Theology</h2>
+  <p>The Coptic Church is <strong>Miaphysite</strong> — it teaches that Christ has one united nature that is fully divine and fully human, without mixture, confusion, or separation. This is often misunderstood as "Monophysitism" (only divine), but Copts explicitly reject that label.</p>
+
+  <div class="quote">
+    We believe in one nature of the incarnate Logos — both divine and human — united without mixture, without confusion, without alteration, and without separation.
+    <div class="quote-attr">— Core Coptic Christological confession</div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card"><div class="card-icon">☩</div><div class="card-title">Miaphysitism</div><div class="card-text">One united nature of Christ — fully divine, fully human. The heart of Coptic Christology, distinct from both Chalcedonian and Nestorian views.</div></div>
+    <div class="card"><div class="card-icon">✝</div><div class="card-title">The Holy Trinity</div><div class="card-text">Father, Son, and Holy Spirit — co-equal, co-eternal, indivisible in essence yet distinct in persons.</div></div>
+    <div class="card"><div class="card-icon">★</div><div class="card-title">Theotokos</div><div class="card-text">Mary is venerated as "God-bearer," central to Coptic devotion, liturgy, and iconography.</div></div>
+    <div class="card"><div class="card-icon">∞</div><div class="card-title">Theosis</div><div class="card-text">Salvation as union with God — "deification" through grace, asceticism, and the sacraments.</div></div>
+    <div class="card"><div class="card-icon">🏔</div><div class="card-title">Monasticism</div><div class="card-text">Egypt invented Christian monasticism. The desert fathers remain the spiritual gold standard for Coptic piety.</div></div>
+    <div class="card"><div class="card-icon">📜</div><div class="card-title">Apostolic Tradition</div><div class="card-text">Direct continuity from St. Mark through 118 popes — one of the world's most unbroken episcopal successions.</div></div>
+  </div>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- ══ SACRAMENTS ══ -->
+<section id="sacraments">
+  <h2>💧 The Seven Sacraments</h2>
+  <p>Like other ancient churches, Copts recognize seven holy sacraments — visible signs of invisible grace. Each is considered a genuine encounter with God.</p>
+
+  <div class="sacrament-grid">
+    <div class="sacrament-card"><div class="sac-num">I</div><div class="sac-name">Baptism</div></div>
+    <div class="sacrament-card"><div class="sac-num">II</div><div class="sac-name">Chrismation</div></div>
+    <div class="sacrament-card"><div class="sac-num">III</div><div class="sac-name">Eucharist</div></div>
+    <div class="sacrament-card"><div class="sac-num">IV</div><div class="sac-name">Confession</div></div>
+    <div class="sacrament-card"><div class="sac-num">V</div><div class="sac-name">Holy Unction</div></div>
+    <div class="sacrament-card"><div class="sac-num">VI</div><div class="sac-name">Matrimony</div></div>
+    <div class="sacrament-card"><div class="sac-num">VII</div><div class="sac-name">Holy Orders</div></div>
+  </div>
+
+  <div class="fact-box" style="margin-top:1.2rem">
+    <div class="fact-label">The Eucharist</div>
+    Copts believe in the real presence of Christ in the Eucharist. The Divine Liturgy of St. Basil is most commonly used and can last 2–3 hours. Communion is reserved for baptized, fasting Copts who have recently confessed.
+  </div>
+</section>
+
+<div class="divider">☩ ✦ ☩</div>
+
+<!-- ══ PRACTICE ══ -->
+<section id="practice">
+  <h2>🕯 Worship &amp; Daily Life</h2>
+  <p>Coptic practice is deeply ascetic and liturgical. Fasting, prayer, and the liturgical calendar shape the daily and yearly rhythm of a Coptic Christian's life.</p>
+
+  <div class="card-grid">
+    <div class="card"><div class="card-icon">🌙</div><div class="card-title">Fasting</div><div class="card-text">Copts observe up to 210 fasting days per year — among the most of any Christian tradition. Fasting means no meat, dairy, or animal products before midday.</div></div>
+    <div class="card"><div class="card-icon">⏰</div><div class="card-title">The Agpeya</div><div class="card-text">The Coptic Book of Hours — seven daily canonical prayers tied to moments in Christ's Passion. Prayed facing East toward Jerusalem.</div></div>
+    <div class="card"><div class="card-icon">☀</div><div class="card-title">Liturgical Calendar</div><div class="card-text">The Coptic year has 13 months. Major feasts include the Nativity (Jan 7), Epiphany, Palm Sunday, and the Resurrection.</div></div>
+    <div class="card"><div class="card-icon">🏛</div><div class="card-title">Monasticism</div><div class="card-text">St. Anthony (251–356 AD) founded Christian monasticism in Egypt. Monasteries remain the spiritual heartbeat of Coptic life globally.</div></div>
+    <div class="card"><div class="card-icon">⛪</div><div class="card-title">Iconography</div><div class="card-text">Coptic icons follow a distinctive flat style; the large eyes represent the soul gazing toward God. Churches are filled with icons, incense, and prostrations.</div></div>
+    <div class="card"><div class="card-icon">✞</div><div class="card-title">Cross Tattoo</div><div class="card-text">Many Copts bear a small cross tattooed on the inner right wrist — a centuries-old tradition marking them as Christians in a Muslim-majority country.</div></div>
+  </div>
+
+  <div class="badges" style="margin-top:1.2rem;">
+    <span class="badge">Liturgy in Coptic + Arabic / English</span>
+    <span class="badge">No instrumental music (voices only)</span>
+    <span class="badge">Men and women traditionally seated separately</span>
+    <span class="badge">Incense throughout the liturgy</span>
+    <span class="badge">Communal prostrations</span>
+    <span class="badge">Weekly Confession before Communion</span>
+  </div>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- ══ USA MONASTERIES ══ -->
+<section id="monasteries-usa">
+  <h2>🏔 Monasteries — United States</h2>
+  <p>There are <strong>5 Coptic monasteries and 2 convents</strong> in the United States, spanning California, Texas, New York, and Ohio. Each welcomes visitors for retreats and spiritual renewal.</p>
+
+  <div class="monastery-grid">
+
+    <div class="monastery-card">
+      <span class="mon-tag">Men's Monastery · California</span>
+      <div class="mon-name">St. Antony Coptic Orthodox Monastery</div>
+      <div class="mon-detail"><span class="mon-detail-icon">📍</span><span>43725 Bragdon Rd, Newberry Springs, CA 92365</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">📞</span><span>(760) 900-5665 / (760) 257-1204</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">🌐</span><span>saintantonymonasteryus.org</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">ℹ</span><span>The largest Coptic monastery in the Western Hemisphere. Over 100 monks in the Mojave Desert. Founded 1994. Open daily 6am–7pm.</span></div>
+      <a class="mon-link" href="https://saintantonymonasteryus.org" target="_blank">Visit Website →</a>
+    </div>
+
+    <div class="monastery-card">
+      <span class="mon-tag">Men's Monastery · California</span>
+      <div class="mon-name">St. Paul the Apostle Coptic Orthodox Monastery (Abbey)</div>
+      <div class="mon-detail"><span class="mon-detail-icon">📍</span><span>38740 Avenida La Cresta, Murrieta, CA 92562</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">📞</span><span>(951) 494-7285</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">🌐</span><span>stpaulabbey.org</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">ℹ</span><span>Communal monastic life modeled on St. Paul the Apostle. Members profess four vows: poverty, chastity, obedience, and service. Under Diocese of LA.</span></div>
+      <a class="mon-link" href="https://stpaulabbey.org" target="_blank">Visit Website →</a>
+    </div>
+
+    <div class="monastery-card">
+      <span class="mon-tag">Men's Abbey · Texas</span>
+      <div class="mon-name">St. Mary &amp; St. Moses Abbey</div>
+      <div class="mon-detail"><span class="mon-detail-icon">📍</span><span>101 South Vista Dr, Sandia, TX 78383</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">📧</span><span>stmarystmosesretreathouse@gmail.com</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">🌐</span><span>abbey.suscopts.org</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">ℹ</span><span>92-acre abbey near Corpus Christi. Originally a Catholic monastery since 1927, purchased by the Coptic Diocese in 2005. Open during Nativity and Lent seasons.</span></div>
+      <a class="mon-link" href="https://abbey.suscopts.org" target="_blank">Visit Website →</a>
+    </div>
+
+    <div class="monastery-card">
+      <span class="mon-tag">Men's Monastery · New York</span>
+      <div class="mon-name">Coptic Monastery of St. Shenouda</div>
+      <div class="mon-detail"><span class="mon-detail-icon">📍</span><span>525 Lehigh Station Rd, West Henrietta, NY 14586</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">📞</span><span>(585) 755-7220</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">📧</span><span>antonios.shenouda@gmail.com</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">🌐</span><span>stshenoudamonastery.org</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">ℹ</span><span>Cornerstone laid by Pope Shenouda III in 2004. Commissioned by Pope Tawadros II as a Coptic Orthodox Institute for theological studies. Near Rochester, NY.</span></div>
+      <a class="mon-link" href="https://www.stshenoudamonastery.org" target="_blank">Visit Website →</a>
+    </div>
+
+    <div class="monastery-card">
+      <span class="mon-tag">Women's Convent · Ohio</span>
+      <div class="mon-name">St. Mary &amp; St. John the Beloved Monastery (for Nuns)</div>
+      <div class="mon-detail"><span class="mon-detail-icon">📍</span><span>Warren, Ohio (Diocese of Ohio, Michigan &amp; Indiana)</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">🌐</span><span>stmarystjohnmonastery.org</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">ℹ</span><span>Purchased Feb 1, 2011. Officially recognized by the Holy Synod on June 13, 2019. Formerly a Byzantine Catholic monastery. The first Coptic nuns' convent recognized outside Egypt.</span></div>
+      <a class="mon-link" href="http://www.stmarystjohnmonastery.org" target="_blank">Visit Website →</a>
+    </div>
+
+    <div class="monastery-card">
+      <span class="mon-tag">Women's Convent · Georgia</span>
+      <div class="mon-name">St. Mary &amp; St. Demiana Convent</div>
+      <div class="mon-detail"><span class="mon-detail-icon">📍</span><span>Georgia (Diocese of Southern United States)</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">🌐</span><span>suscopts.org</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">ℹ</span><span>Women's convent under the Diocese of Southern United States, led by H.E. Metropolitan Youssef.</span></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider">☩ ✦ ☩</div>
+
+<!-- ══ CANADA MONASTERIES ══ -->
+<section id="monasteries-canada">
+  <h2>🏔 Monasteries — Canada</h2>
+  <p>Canada has two recognized Coptic Orthodox monasteries, both in Ontario.</p>
+
+  <div class="monastery-grid">
+
+    <div class="monastery-card">
+      <span class="mon-tag">Men's Monastery · Ontario</span>
+      <div class="mon-name">St. Anthony Coptic Orthodox Monastery</div>
+      <div class="mon-detail"><span class="mon-detail-icon">📍</span><span>Perth, Ontario, Canada</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">🌐</span><span>abbaanthony.ca</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">ℹ</span><span>Canada's first Coptic Orthodox monastery for monks, officially opened January 7, 2014 under Pope Tawadros II. Welcomes day visitors and retreatants by registration only.</span></div>
+      <a class="mon-link" href="https://www.abbaanthony.ca" target="_blank">Visit Website →</a>
+    </div>
+
+    <div class="monastery-card">
+      <span class="mon-tag">Monastery · Ontario</span>
+      <div class="mon-name">St. Mina &amp; Pope Kyrillos Monastery</div>
+      <div class="mon-detail"><span class="mon-detail-icon">📍</span><span>East Garafraxa, Ontario, Canada</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">🌐</span><span>smskmonastery.ca</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">ℹ</span><span>Under the Diocese of Mississauga, Vancouver, and Western Canada, led by Bishop Mina.</span></div>
+      <a class="mon-link" href="https://www.smskmonastery.ca" target="_blank">Visit Website →</a>
+    </div>
+
+    <div class="monastery-card">
+      <span class="mon-tag">Retreat Center · Ontario</span>
+      <div class="mon-name">The Valley of the Mother of God</div>
+      <div class="mon-detail"><span class="mon-detail-icon">📍</span><span>Mono (near Orangeville), Ontario, Canada</span></div>
+      <div class="mon-detail"><span class="mon-detail-icon">ℹ</span><span>A spiritual retreat and conference center serving the greater Toronto area Coptic community.</span></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- ══ CHURCHES USA ══ -->
+<section id="churches-usa">
+  <h2>⛪ Churches — United States (by State)</h2>
+  <p>There are <strong>over 250 Coptic Orthodox churches and communities</strong> across the United States, organized into 6 dioceses. Click a diocese to expand its church listings. For contact details of individual churches, visit <a href="https://directory.nihov.org/church/usa" style="color:var(--gold)">directory.nihov.org</a> or your diocese's official website.</p>
+
+  <!-- Diocese 1 -->
+  <div class="diocese-header" onclick="toggleDiocese('d1')">
+    <div>
+      <h3>Diocese of Southern United States</h3>
+      <div class="diocese-meta">H.E. Metropolitan Youssef · AL, AR, FL, GA, LA, MS, NM, OK, TN, TX · HQ: Colleyville, TX · suscopts.org</div>
+    </div>
+    <span class="diocese-toggle" id="d1-icon">▼</span>
+  </div>
+  <div class="diocese-body" id="d1">
+    <h3>Alabama</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. John Kame Coptic Orthodox Church</span><span class="church-city">Birmingham, AL</span></li>
+      <li class="church-item"><span class="church-name">Coptic Community</span><span class="church-city">Mobile, AL</span></li>
+    </ul>
+    <h3>Arizona</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Scottsdale, AZ</span></li>
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Church</span><span class="church-city">Peoria, AZ</span></li>
+      <li class="church-item"><span class="church-name">St. John the Beloved Coptic Orthodox Church</span><span class="church-city">Tucson, AZ</span></li>
+      <li class="church-item"><span class="church-name">St. Joseph the Carpenter Coptic Orthodox Church</span><span class="church-city">Phoenix, AZ</span></li>
+      <li class="church-item"><span class="church-name">Archangel Michael American Coptic Orthodox Church</span><span class="church-city">Paradise Valley, AZ</span></li>
+    </ul>
+    <h3>Arkansas</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. George Coptic Orthodox Church</span><span class="church-city">Little Rock, AR</span></li>
+    </ul>
+    <h3>Florida</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">Archangel Michael Coptic Orthodox Church</span><span class="church-city">Melbourne, FL</span></li>
+      <li class="church-item"><span class="church-name">St. Anthony Coptic Orthodox Church</span><span class="church-city">Maitland, FL</span></li>
+      <li class="church-item"><span class="church-name">St. Athanasius Coptic Orthodox Church</span><span class="church-city">Pensacola, FL</span></li>
+      <li class="church-item"><span class="church-name">St. Demiana Coptic Orthodox Church</span><span class="church-city">Jacksonville, FL</span></li>
+      <li class="church-item"><span class="church-name">St. George Coptic Orthodox Church</span><span class="church-city">Daytona Beach, FL</span></li>
+      <li class="church-item"><span class="church-name">St. George Coptic Orthodox Church</span><span class="church-city">Tampa, FL</span></li>
+      <li class="church-item"><span class="church-name">St. John the Baptist Coptic Orthodox Church</span><span class="church-city">Miramar, FL</span></li>
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Fort Myers, FL</span></li>
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Church</span><span class="church-city">Delray Beach, FL</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; Archangel Michael Coptic Orthodox Church</span><span class="church-city">Oviedo, FL</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. Mina Coptic Orthodox Church</span><span class="church-city">Clearwater, FL</span></li>
+      <li class="church-item"><span class="church-name">St. Mary Magdalene Coptic Orthodox Church</span><span class="church-city">Gainesville, FL</span></li>
+      <li class="church-item"><span class="church-name">St. Peter Seal of the Martyrs</span><span class="church-city">West Palm Beach, FL</span></li>
+      <li class="church-item"><span class="church-name">St. Rebekah Coptic Orthodox Church</span><span class="church-city">Orlando, FL</span></li>
+      <li class="church-item"><span class="church-name">St. Simon the Tanner Coptic Orthodox Church</span><span class="church-city">Sarasota, FL</span></li>
+      <li class="church-item"><span class="church-name">St. Verena Coptic Orthodox Church</span><span class="church-city">New Port Richey, FL</span></li>
+      <li class="church-item"><span class="church-name">St. Philopateer Coptic Orthodox Church</span><span class="church-city">Palm Harbor, FL</span></li>
+    </ul>
+    <h3>Georgia</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mark American Coptic Orthodox Church</span><span class="church-city">Atlanta, GA</span></li>
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Church</span><span class="church-city">Roswell, GA</span></li>
+      <li class="church-item"><span class="church-name">St. Paul Coptic Orthodox Church</span><span class="church-city">Suwanee, GA</span></li>
+      <li class="church-item"><span class="church-name">St. Anthony Coptic Orthodox Church</span><span class="church-city">Peachtree City, GA</span></li>
+      <li class="church-item"><span class="church-name">St. Abanoub Coptic Orthodox Church</span><span class="church-city">Savannah, GA</span></li>
+      <li class="church-item"><span class="church-name">St. Augustine Coptic Orthodox Church</span><span class="church-city">Augusta, GA</span></li>
+      <li class="church-item"><span class="church-name">Archangel Michael Coptic Orthodox Church</span><span class="church-city">Macon, GA</span></li>
+    </ul>
+    <h3>Louisiana</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Barbara Coptic Orthodox Church</span><span class="church-city">Shreveport, LA</span></li>
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">New Orleans, LA</span></li>
+      <li class="church-item"><span class="church-name">St. Mary of Egypt Coptic Orthodox Church</span><span class="church-city">Lafayette, LA</span></li>
+    </ul>
+    <h3>New Mexico</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Pishoy Coptic Orthodox Church</span><span class="church-city">Albuquerque, NM</span></li>
+    </ul>
+    <h3>Oklahoma</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. Demiana Coptic Orthodox Church</span><span class="church-city">Oklahoma City, OK</span></li>
+      <li class="church-item"><span class="church-name">St. Peter &amp; St. Paul Coptic Orthodox Church</span><span class="church-city">Tulsa, OK</span></li>
+      <li class="church-item"><span class="church-name">St. Samuel the Confessor Coptic Orthodox Church</span><span class="church-city">Lawton, OK</span></li>
+    </ul>
+    <h3>Tennessee</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">Archangel Michael Coptic Orthodox Church</span><span class="church-city">La Vergne, TN</span><span class="church-addr">173 Cherokee Dr, La Vergne, TN 37086</span></li>
+      <li class="church-item"><span class="church-name">St. Athanasius Coptic Orthodox Church</span><span class="church-city">Ooltewah, TN</span><span class="church-addr">10225 Lee Hwy, Ooltewah, TN 37363</span></li>
+      <li class="church-item"><span class="church-name">St. George Coptic Orthodox Church</span><span class="church-city">Nashville, TN</span><span class="church-addr">2412 Foster Ave, Nashville, TN 37210</span></li>
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Nashville, TN</span><span class="church-addr">1931 Old Murfreesboro Pike, Nashville, TN 37217</span></li>
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Church</span><span class="church-city">Knoxville, TN</span><span class="church-addr">1921 Sunny Ln, Knoxville, TN 37912</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. Rueis Coptic Orthodox Church</span><span class="church-city">Memphis, TN</span><span class="church-addr">501 N Mendenhall Rd, Memphis, TN 38117</span></li>
+      <li class="church-item"><span class="church-name">St. Mina Coptic Orthodox Church</span><span class="church-city">Nashville, TN</span><span class="church-addr">476 Mcmurray Dr, Nashville, TN 37211</span></li>
+      <li class="church-item"><span class="church-name">St. Pishoy Coptic Orthodox Church</span><span class="church-city">Antioch, TN</span><span class="church-addr">3183 Hamilton Church Rd, Antioch, TN 37013</span></li>
+      <li class="church-item"><span class="church-name">St. Philopateer Coptic Orthodox Church</span><span class="church-city">Mount Juliet, TN</span><span class="church-addr">1002 Woodridge Pl, Mt. Juliet, TN 37122</span></li>
+      <li class="church-item"><span class="church-name">St. Abba Sarapamone Coptic Orthodox Church</span><span class="church-city">Clarksville, TN</span><span class="church-addr">1517 Madison St, Clarksville, TN 37040</span></li>
+      <li class="church-item"><span class="church-name">St. Karas Coptic Orthodox Church</span><span class="church-city">Murfreesboro, TN</span><span class="church-addr">1207 SE Broad St, Murfreesboro, TN 37130</span></li>
+      <li class="church-item"><span class="church-name">St. John the Beloved Coptic Orthodox Church</span><span class="church-city">Smyrna, TN</span><span class="church-addr">851 Baker Rd, Smyrna, TN 37167</span></li>
+      <li class="church-item"><span class="church-name">St. Barbara Coptic Orthodox Church</span><span class="church-city">Franklin, TN</span><span class="church-addr">9577 Clovercroft Rd, Franklin, TN 37067</span></li>
+      <li class="church-item"><span class="church-name">St. Verena Coptic Orthodox Church</span><span class="church-city">Nashville, TN</span><span class="church-addr">5240 Edmondson Pike, Nashville, TN 37211</span></li>
+      <li class="church-item"><span class="church-name">St. Kyrillos the 6th Coptic Orthodox Church</span><span class="church-city">Antioch, TN</span><span class="church-addr">5988 Cane Ridge Rd, Antioch, TN 37013</span></li>
+      <li class="church-item"><span class="church-name">St. Joseph Coptic Orthodox Church</span><span class="church-city">Nashville, TN</span><span class="church-addr">2754 Anderson Road, Nashville, TN 37217</span></li>
+      <li class="church-item"><span class="church-name">St. Macarius the Great Coptic Orthodox Church</span><span class="church-city">Antioch, TN</span><span class="church-addr">2255 Hobson Pike, Antioch, TN 37013</span></li>
+      <li class="church-item"><span class="church-name">St. Theodore Coptic Orthodox Church</span><span class="church-city">Goodlettsville, TN</span><span class="church-addr">410 Brick Church Pike, Goodlettsville, TN 37207</span></li>
+      <li class="church-item"><span class="church-name">St. Paul the Hermit Coptic Orthodox Church</span><span class="church-city">Murfreesboro, TN</span><span class="church-addr">475 John R Rice Blvd, Murfreesboro, TN 37219</span></li>
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Church</span><span class="church-city">Nashville, TN</span><span class="church-addr">1943 Dabbs Ct, Nashville, TN 37217</span></li>
+    </ul>
+    <h3>Texas</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">Archangel Raphael Coptic Orthodox Church</span><span class="church-city">Houston, TX</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; Archangel Michael Coptic Orthodox Church</span><span class="church-city">Houston, TX</span></li>
+      <li class="church-item"><span class="church-name">St. Paul Coptic Orthodox Church</span><span class="church-city">Houston, TX</span></li>
+      <li class="church-item"><span class="church-name">St. Abanoub Coptic Orthodox Church</span><span class="church-city">Euless, TX</span></li>
+      <li class="church-item"><span class="church-name">St. Anthony Coptic Orthodox Church</span><span class="church-city">San Antonio, TX</span></li>
+      <li class="church-item"><span class="church-name">St. Demiana Coptic Orthodox Church</span><span class="church-city">San Antonio, TX</span></li>
+      <li class="church-item"><span class="church-name">St. Meena Coptic Orthodox Church</span><span class="church-city">Fort Worth, TX</span></li>
+      <li class="church-item"><span class="church-name">St. George Coptic Orthodox Church</span><span class="church-city">Arlington, TX</span></li>
+      <li class="church-item"><span class="church-name">St. George Coptic Orthodox Church</span><span class="church-city">Katy, TX</span></li>
+      <li class="church-item"><span class="church-name">St. George Coptic Orthodox Church</span><span class="church-city">Lubbock, TX</span></li>
+      <li class="church-item"><span class="church-name">St. Julitta Coptic Orthodox Church</span><span class="church-city">Pearland, TX</span></li>
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Bellaire, TX</span></li>
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Prosper, TX</span></li>
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Church</span><span class="church-city">Colleyville, TX (Diocese HQ)</span></li>
+      <li class="church-item"><span class="church-name">St. Philopateer Coptic Orthodox Church</span><span class="church-city">Richardson, TX</span></li>
+      <li class="church-item"><span class="church-name">St. Stephen Coptic Orthodox Church</span><span class="church-city">Cypress, TX</span></li>
+      <li class="church-item"><span class="church-name">The Holy Cross Coptic Orthodox Church</span><span class="church-city">Round Rock, TX</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. Moses Abbey (Monastery)</span><span class="church-city">Sandia, TX</span><span class="church-addr">101 S Vista Dr, Sandia, TX 78383</span></li>
+    </ul>
+  </div>
+
+  <!-- Diocese 2 -->
+  <div class="diocese-header" onclick="toggleDiocese('d2')" style="margin-top:10px">
+    <div>
+      <h3>Diocese of Los Angeles, Southern California &amp; Hawaii</h3>
+      <div class="diocese-meta">H.E. Metropolitan Serapion · CA, HI · lacopts.org</div>
+    </div>
+    <span class="diocese-toggle" id="d2-icon">▼</span>
+  </div>
+  <div class="diocese-body" id="d2">
+    <h3>California (selected)</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Anthony Coptic Orthodox Monastery</span><span class="church-city">Newberry Springs, CA</span><span class="church-addr">43725 Bragdon Rd, Newberry Springs, CA 92365 · (760) 900-5665</span></li>
+      <li class="church-item"><span class="church-name">St. Paul the Apostle Monastery (Abbey)</span><span class="church-city">Murrieta, CA</span><span class="church-addr">38740 Avenida La Cresta, Murrieta, CA 92562 · (951) 494-7285</span></li>
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Los Angeles, CA</span></li>
+      <li class="church-item"><span class="church-name">Archangel Michael Coptic Orthodox Church</span><span class="church-city">Santa Ana, CA</span></li>
+      <li class="church-item"><span class="church-name">St. Marina Coptic Orthodox Church</span><span class="church-city">Irvine, CA</span></li>
+      <li class="church-item"><span class="church-name">St. George Coptic Orthodox Church</span><span class="church-city">Bellflower, CA</span></li>
+      <li class="church-item"><span class="church-name">St. Demiana Coptic Orthodox Church</span><span class="church-city">San Diego, CA</span></li>
+      <li class="church-item"><span class="church-name">St. Demiana Coptic Orthodox Church</span><span class="church-city">Bakersfield, CA</span></li>
+      <li class="church-item"><span class="church-name">St. Basil American Coptic Orthodox Church</span><span class="church-city">San Diego, CA</span></li>
+      <li class="church-item"><span class="church-name">St. John Coptic Orthodox Church</span><span class="church-city">Covina, CA</span></li>
+      <li class="church-item"><span class="church-name">Archangels Michael &amp; Gabriel Coptic Orthodox Church</span><span class="church-city">Fresno, CA</span></li>
+      <li class="church-item"><span class="church-name">Holy Cross Coptic Orthodox Church</span><span class="church-city">Escondido, CA</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. Athanasius Coptic Orthodox Church</span><span class="church-city">Northridge, CA</span></li>
+      <li class="church-item"><span class="church-name">St. Mina Coptic Orthodox Church</span><span class="church-city">Colton, CA</span></li>
+      <li class="church-item"><span class="church-name">Holy Transfiguration Coptic Orthodox Church</span><span class="church-city">Chino, CA</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. Verena Coptic Orthodox Church</span><span class="church-city">Yorba Linda, CA</span></li>
+      <li class="church-item"><span class="church-name">St. Thomas the Hermit Coptic Orthodox Church</span><span class="church-city">Temecula, CA</span></li>
+      <li class="church-item"><span class="church-name">St. Pope Kyrillos VI Coptic Orthodox Church</span><span class="church-city">Westminster, CA</span></li>
+      <li class="church-item"><span class="church-name">Holy Nativity Coptic Orthodox Church</span><span class="church-city">Riverside, CA</span></li>
+      <li class="church-item"><span class="church-name">St. Paul American Coptic Orthodox Church</span><span class="church-city">Tustin, CA</span></li>
+      <li class="church-item"><span class="church-name">St. Peter &amp; St. Paul Coptic Orthodox Church</span><span class="church-city">Santa Monica, CA</span></li>
+    </ul>
+    <h3>Hawaii</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Honolulu, HI</span></li>
+    </ul>
+  </div>
+
+  <!-- Diocese 3 -->
+  <div class="diocese-header" onclick="toggleDiocese('d3')" style="margin-top:10px">
+    <div>
+      <h3>Diocese of New York &amp; New England</h3>
+      <div class="diocese-meta">H.G. Bishop David · NY, MA, ME, NH, RI, VT · nynecopts.org</div>
+    </div>
+    <span class="diocese-toggle" id="d3-icon">▼</span>
+  </div>
+  <div class="diocese-body" id="d3">
+    <h3>New York</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">Coptic Monastery of St. Shenouda</span><span class="church-city">West Henrietta, NY</span><span class="church-addr">525 Lehigh Station Rd, West Henrietta, NY 14586 · (585) 755-7220</span></li>
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Manhattan, NY</span></li>
+      <li class="church-item"><span class="church-name">St. George Coptic Orthodox Church</span><span class="church-city">Astoria (Queens), NY</span></li>
+      <li class="church-item"><span class="church-name">St. George Coptic Orthodox Church</span><span class="church-city">Brooklyn, NY</span></li>
+      <li class="church-item"><span class="church-name">St. Mark &amp; St. Abraam Coptic Orthodox Church</span><span class="church-city">Woodbury (Long Island), NY</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. Demiana Coptic Orthodox Church</span><span class="church-city">White Plains, NY</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. George Coptic Orthodox Church</span><span class="church-city">Albany, NY</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. Mina Coptic Orthodox Church</span><span class="church-city">Syracuse, NY</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. Moses the Black Coptic Orthodox Church</span><span class="church-city">North Tonawanda, NY</span></li>
+      <li class="church-item"><span class="church-name">Virgin Mary &amp; St. Pachomious Coptic Orthodox Church</span><span class="church-city">Stony Point (Rockland County), NY</span></li>
+    </ul>
+    <h3>Massachusetts</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">Holy Virgin Mary Spiritual Vineyard</span><span class="church-city">Charlton, MA</span></li>
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Natick, MA</span></li>
+      <li class="church-item"><span class="church-name">St. Paul and St. John Chrysostom Coptic Orthodox Church</span><span class="church-city">Boston, MA</span></li>
+      <li class="church-item"><span class="church-name">The Holy Family Coptic Orthodox Church</span><span class="church-city">Attleboro, MA</span></li>
+    </ul>
+    <h3>Maine</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Karas and St. Pishoy Coptic Orthodox Church</span><span class="church-city">Bangor, ME</span></li>
+    </ul>
+    <h3>New Hampshire</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mary and Archangel Michael</span><span class="church-city">Nashua, NH</span></li>
+    </ul>
+    <h3>Rhode Island</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mary and St. Mena Coptic Orthodox Church</span><span class="church-city">Cranston, RI</span></li>
+    </ul>
+    <h3>Vermont</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mary &amp; Archangel Raphael Coptic Orthodox Church</span><span class="church-city">Burlington, VT</span></li>
+    </ul>
+  </div>
+
+  <!-- Diocese 4 -->
+  <div class="diocese-header" onclick="toggleDiocese('d4')" style="margin-top:10px">
+    <div>
+      <h3>Diocese of NC, SC &amp; Kentucky</h3>
+      <div class="diocese-meta">H.G. Bishop Peter · ckcoptic.org</div>
+    </div>
+    <span class="diocese-toggle" id="d4-icon">▼</span>
+  </div>
+  <div class="diocese-body" id="d4">
+    <h3>North Carolina</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Charlotte, NC</span></li>
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Cathedral</span><span class="church-city">Raleigh, NC</span></li>
+      <li class="church-item"><span class="church-name">Archangel Raphael &amp; St. John the Beloved</span><span class="church-city">Chapel Hill, NC</span></li>
+      <li class="church-item"><span class="church-name">St. Paul American Coptic Orthodox Church</span><span class="church-city">Cary, NC</span></li>
+      <li class="church-item"><span class="church-name">Archangel Michael &amp; St. Philopateer</span><span class="church-city">Winston-Salem, NC</span></li>
+    </ul>
+    <h3>South Carolina</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">Archangel Michael Coptic Orthodox Church</span><span class="church-city">Greenville, SC</span></li>
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Myrtle Beach, SC</span></li>
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Church</span><span class="church-city">Mauldin, SC</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. George Coptic Orthodox Church</span><span class="church-city">Charleston, SC</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. Mina Coptic Orthodox Church</span><span class="church-city">Fort Mill, SC</span></li>
+    </ul>
+    <h3>Kentucky</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Louisville, KY</span></li>
+      <li class="church-item"><span class="church-name">Holy Virgin Mary &amp; St. Philopateer Coptic Orthodox Church</span><span class="church-city">Lexington, KY</span></li>
+      <li class="church-item"><span class="church-name">St. Shenouda &amp; St. Abraam Coptic Orthodox Church</span><span class="church-city">Bowling Green, KY</span></li>
+    </ul>
+  </div>
+
+  <!-- Diocese 5 -->
+  <div class="diocese-header" onclick="toggleDiocese('d5')" style="margin-top:10px">
+    <div>
+      <h3>Diocese of PA, MD, DE &amp; WV</h3>
+      <div class="diocese-meta">H.G. Bishop Karas · copticpa.org</div>
+    </div>
+    <span class="diocese-toggle" id="d5-icon">▼</span>
+  </div>
+  <div class="diocese-body" id="d5">
+    <h3>Pennsylvania</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Anthony Coptic Orthodox Church</span><span class="church-city">Annville, PA</span></li>
+      <li class="church-item"><span class="church-name">St. George Coptic Orthodox Church</span><span class="church-city">Norristown (Philadelphia area), PA</span></li>
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Harrisburg, PA</span></li>
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Church</span><span class="church-city">Ambridge, PA</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. Bishoy Coptic Orthodox Church</span><span class="church-city">Allentown, PA</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St Kyrillos Coptic Orthodox Church</span><span class="church-city">Hatfield, PA</span></li>
+      <li class="church-item"><span class="church-name">St. Mina &amp; Pope Kyrillos Coptic Orthodox Church</span><span class="church-city">Carlisle, PA</span></li>
+    </ul>
+    <h3>Maryland</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Barnabas &amp; St. Susanna Coptic Orthodox Church</span><span class="church-city">Baltimore, MD</span></li>
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Church</span><span class="church-city">Cooksville, MD</span></li>
+    </ul>
+    <h3>Delaware</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">Saint Mary Coptic Orthodox Church of Delaware</span><span class="church-city">Newark, DE</span></li>
+    </ul>
+    <h3>West Virginia</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mary &amp; Archangel Gabriel Coptic Orthodox Church</span><span class="church-city">Charleston, WV</span></li>
+    </ul>
+  </div>
+
+  <!-- Diocese 6 -->
+  <div class="diocese-header" onclick="toggleDiocese('d6')" style="margin-top:10px">
+    <div>
+      <h3>Diocese of Ohio, Michigan &amp; Indiana</h3>
+      <div class="diocese-meta">H.G. Bishop Seraphim · omicopts.org</div>
+    </div>
+    <span class="diocese-toggle" id="d6-icon">▼</span>
+  </div>
+  <div class="diocese-body" id="d6">
+    <h3>Ohio</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. John the Beloved Monastery (Nuns)</span><span class="church-city">Warren, OH</span></li>
+      <li class="church-item"><span class="church-name">St. George Coptic Orthodox Church</span><span class="church-city">Waterville (Toledo), OH</span></li>
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Seven Hills (Cleveland), OH</span></li>
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Church</span><span class="church-city">Columbus, OH</span></li>
+      <li class="church-item"><span class="church-name">St. Mina &amp; St. Abanoub Coptic Orthodox Church</span><span class="church-city">Miamisburg (Dayton), OH</span></li>
+    </ul>
+    <h3>Michigan</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Church</span><span class="church-city">Detroit area, MI</span></li>
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Michigan (multiple locations)</span></li>
+    </ul>
+    <h3>Indiana</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Church</span><span class="church-city">Indianapolis, IN</span></li>
+    </ul>
+  </div>
+
+  <!-- Archdiocese NJ/VA -->
+  <div class="diocese-header" onclick="toggleDiocese('d7')" style="margin-top:10px">
+    <div>
+      <h3>Archdiocese of North America (NJ, VA &amp; remaining states)</h3>
+      <div class="diocese-meta">Overseen by Pope Tawadros II · HQ: Cedar Grove, NJ · copticarch.org</div>
+    </div>
+    <span class="diocese-toggle" id="d7-icon">▼</span>
+  </div>
+  <div class="diocese-body" id="d7">
+    <h3>New Jersey</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. George &amp; St. Shenouda Coptic Orthodox Church</span><span class="church-city">Jersey City, NJ</span><span class="church-addr">835 Bergen Ave, Jersey City, NJ 07306 — First Coptic church in North America (1960s)</span></li>
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Church</span><span class="church-city">Multiple locations, NJ</span></li>
+    </ul>
+    <h3>Virginia</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">Multiple churches across Northern Virginia &amp; Richmond</span><span class="church-city">VA</span></li>
+    </ul>
+    <h3>Illinois / Midwest</h3>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Chicago area, IL</span></li>
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Church</span><span class="church-city">Chicago area, IL</span></li>
+    </ul>
+    <p style="font-size:13.5px;color:var(--text-muted);margin-top:0.8rem;">For all remaining states not listed above, visit <a href="https://directory.nihov.org/church/usa" style="color:var(--gold)">directory.nihov.org/church/usa</a> for a complete searchable directory with contact information.</p>
+  </div>
+</section>
+
+<div class="divider">☩ ✦ ☩</div>
+
+<!-- ══ CHURCHES CANADA ══ -->
+<section id="churches-canada">
+  <h2>⛪ Churches — Canada (by Province)</h2>
+  <p>Canada has <strong>over 70 Coptic Orthodox churches and communities</strong>, organized under two dioceses. For full contact information, visit <a href="https://directory.nihov.org/church/canada" style="color:var(--gold)">directory.nihov.org/church/canada</a>.</p>
+
+  <div class="fact-box">
+    <div class="fact-label">Canadian Dioceses</div>
+    <strong>Diocese of Mississauga, Vancouver &amp; Western Canada</strong> — Bishop Mina<br>
+    <strong>Diocese of Ottawa, Montreal &amp; Eastern Canada</strong> — HQ: 1556 Rue Everett, Montréal, QC H2E 2N5
+  </div>
+
+  <div class="province-section">
+    <div class="province-label">Ontario (largest community)</div>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Anthony Coptic Orthodox Monastery</span><span class="church-city">Perth, ON</span><span class="church-addr">Canada's first Coptic monastery · abbaanthony.ca</span></li>
+      <li class="church-item"><span class="church-name">St. Mina &amp; Pope Kyrillos Monastery</span><span class="church-city">East Garafraxa, ON</span><span class="church-addr">smskmonastery.ca</span></li>
+      <li class="church-item"><span class="church-name">Valley of the Mother of God (Retreat Center)</span><span class="church-city">Mono (near Orangeville), ON</span></li>
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church (Toronto)</span><span class="church-city">Toronto (Scarborough), ON</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. Athanasius Coptic Orthodox Church</span><span class="church-city">Mississauga, ON</span></li>
+      <li class="church-item"><span class="church-name">St. George &amp; St. Abanoub Coptic Orthodox Church</span><span class="church-city">Milton, ON</span></li>
+      <li class="church-item"><span class="church-name">Archangel Michael &amp; St. Tekla Coptic Orthodox Church</span><span class="church-city">Brampton, ON</span></li>
+      <li class="church-item"><span class="church-name">Archangel Raphael &amp; St. Marina Coptic Orthodox Church</span><span class="church-city">Burlington, ON</span></li>
+      <li class="church-item"><span class="church-name">St. Philopateer Mercurius Coptic Orthodox Church</span><span class="church-city">Guelph, ON</span></li>
+      <li class="church-item"><span class="church-name">St. Mina Coptic Orthodox Church</span><span class="church-city">Hamilton, ON</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St Maurice Coptic Orthodox Church</span><span class="church-city">Kitchener, ON</span></li>
+      <li class="church-item"><span class="church-name">St. Paul the Anchorite Coptic Orthodox Church</span><span class="church-city">London, ON</span></li>
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Church</span><span class="church-city">Ottawa, ON</span></li>
+      <li class="church-item"><span class="church-name">St. George &amp; St. Anthony Coptic Orthodox Church</span><span class="church-city">Ottawa, ON</span></li>
+      <li class="church-item"><span class="church-name">St. George &amp; St. Rueiss Coptic Orthodox Church</span><span class="church-city">North York, ON</span></li>
+      <li class="church-item"><span class="church-name">Ti Agia Maria &amp; St. Demiana Coptic Orthodox Church</span><span class="church-city">Etobicoke, ON</span></li>
+      <li class="church-item"><span class="church-name">St. Bishoy Coptic Orthodox Church</span><span class="church-city">Thornhill, ON</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. Moses Coptic Orthodox Church</span><span class="church-city">Windsor, ON</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. Joseph Coptic Orthodox Church</span><span class="church-city">Richmond Hill, ON</span></li>
+      <li class="church-item"><span class="church-name">St. George &amp; St. Mercurius Abu Sefein Coptic Orthodox Church</span><span class="church-city">St. Catharines, ON</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. Abraam Coptic Orthodox Church</span><span class="church-city">Ajax, ON</span></li>
+    </ul>
+  </div>
+
+  <div class="province-section">
+    <div class="province-label">Quebec</div>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. George &amp; St. Joseph Coptic Orthodox Church</span><span class="church-city">Montreal, QC</span></li>
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Montreal, QC</span></li>
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Church</span><span class="church-city">St-Hubert, QC</span></li>
+    </ul>
+  </div>
+
+  <div class="province-section">
+    <div class="province-label">Alberta</div>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mina Coptic Orthodox Church</span><span class="church-city">Calgary, AB</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. Mark Coptic Orthodox Church</span><span class="church-city">Edmonton, AB</span></li>
+      <li class="church-item"><span class="church-name">St. Mary &amp; St. George Coptic Orthodox Church</span><span class="church-city">Red Deer, AB</span></li>
+    </ul>
+  </div>
+
+  <div class="province-section">
+    <div class="province-label">British Columbia</div>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mark &amp; St. Philopateer Coptic Orthodox Church</span><span class="church-city">Vancouver, BC</span></li>
+      <li class="church-item"><span class="church-name">St. Mary Coptic Orthodox Church</span><span class="church-city">Surrey, BC</span></li>
+      <li class="church-item"><span class="church-name">St. Pope Cyril Coptic Orthodox Church</span><span class="church-city">Vancouver Island, BC</span></li>
+    </ul>
+  </div>
+
+  <div class="province-section">
+    <div class="province-label">Manitoba</div>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mark Coptic Orthodox Church</span><span class="church-city">Winnipeg, MB</span></li>
+      <li class="church-item"><span class="church-name">St. Mina &amp; St. Anthony Coptic Orthodox Church</span><span class="church-city">Brandon, MB</span></li>
+    </ul>
+  </div>
+
+  <div class="province-section">
+    <div class="province-label">Nova Scotia</div>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">St. Mena Coptic Orthodox Church</span><span class="church-city">Halifax, NS</span></li>
+    </ul>
+  </div>
+
+  <div class="province-section">
+    <div class="province-label">New Brunswick &amp; Newfoundland</div>
+    <ul class="church-list">
+      <li class="church-item"><span class="church-name">Holy Virgin Mary &amp; St. George Coptic Orthodox Church</span><span class="church-city">Saint John, NB</span></li>
+      <li class="church-item"><span class="church-name">St. Maurice Coptic Orthodox Church</span><span class="church-city">Mount Pearl, NL</span></li>
+    </ul>
+  </div>
+
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- ══ TODAY ══ -->
+<section id="today">
+  <h2>🌍 The Church Today</h2>
+  <p>The Coptic Orthodox Church is led by <strong>Pope Tawadros II</strong>, the 118th successor of St. Mark. With approximately 15–20 million faithful worldwide — including an estimated 300,000 in the United States — it is the largest Christian church in the Middle East and Africa.</p>
+
+  <div class="fact-box">
+    <div class="fact-label">Global Presence</div>
+    The Coptic diaspora spans all six continents. In the US alone, there are over 250 churches, 6 dioceses, 13 bishops, 5 monasteries, and 2 convents. Nashville, Tennessee has emerged as one of the fastest-growing Coptic communities in North America, with over 15 churches in the greater metro area.
+  </div>
+
+  <div class="quote">
+    The blood of the martyrs is the seed of the church.
+    <div class="quote-attr">— Tertullian, echoed throughout Coptic history</div>
+  </div>
+
+  <p>The 21 Coptic martyrs killed in Libya in 2015 were canonized as saints — a testament to the modern church's witness under persecution. In 1988, Pope Shenouda III and Pope John Paul II signed a joint declaration affirming their shared Christological faith — a landmark step after 1,500 years of separation.</p>
+
+  <div class="card-grid" style="margin-top:1.2rem">
+    <div class="card"><div class="card-icon">📱</div><div class="card-title">Coptic Reader App</div><div class="card-text">A free app with the complete Coptic liturgy, prayers, and readings in English, Arabic, and Coptic. Developed by the Diocese of Southern US.</div></div>
+    <div class="card"><div class="card-icon">🔍</div><div class="card-title">Find a Church</div><div class="card-text">Use the official directory at directory.nihov.org to find any Coptic church worldwide with contact information.</div></div>
+    <div class="card"><div class="card-icon">🎓</div><div class="card-title">Theological Schools</div><div class="card-text">Two Coptic theological seminaries operate in the US. St. Shenouda's Monastery in NY serves as a theological institute.</div></div>
+  </div>
+</section>
+
+<footer>
+  ☩ &nbsp; "I am the Lord your God who brought you out of Egypt" — Exodus 20:2 &nbsp; ☩<br><br>
+  Sources: Wikipedia · Copts Abroad (coptsabroad.com) · Coptic Orthodox Directory (directory.nihov.org) · Official diocese websites<br>
+  Church listings are comprehensive but may not be exhaustive. Always verify contact info with the official church or diocese website.
+</footer>
+
+</div>
+
+<script>
+function toggleDiocese(id) {
+  var body = document.getElementById(id);
+  var icon = document.getElementById(id + '-icon');
+  var isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  icon.classList.toggle('open', !isOpen);
+}
+</script>
+</body>
+</html>
